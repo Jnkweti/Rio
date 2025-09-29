@@ -1,6 +1,7 @@
+use crate::NUM_COLS;
+use crate::NUM_ROWS;
 pub type Frame = Vec<Vec<&'static str>>;
-
-pub fn new_fram() -> Frame{
+pub fn new_frame() -> Frame{
     let mut cols = Vec::with_capacity(NUM_COLS);
     for _ in 0..NUM_COLS{
         let mut col = Vec::with_capacity(NUM_ROWS);
@@ -12,6 +13,6 @@ pub fn new_fram() -> Frame{
     cols
 }
 
-pub trait Drawable {
+pub trait Plane {
     fn draw(&self, frame:&mut Frame);
 }
